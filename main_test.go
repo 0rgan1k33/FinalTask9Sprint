@@ -2,55 +2,38 @@ package main
 
 import (
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 // Пишите тесты в этом файле
 func TestGenerateRandomElements(t *testing.T) {
 	result := generateRandomElements(10)
-	if len(result) != 10 {
-		t.Errorf("длина = %d, ожидалось 10", len(result))
-	}
+	assert.Equal(t, 10, len(result), "длина должна быть 10")
 
-	for i, val := range result {
-		if val <= 0 {
-			t.Errorf("generateRandomElements(10)[%d] = %d, ожидалось положительное число", i, val)
-		}
+	for _, val := range result {
+		assert.Greater(t, val, 0, "число должно быть положительным")
 	}
 
 	result = generateRandomElements(0)
-	if result != nil {
-		t.Errorf("generateRandomElements(0) = %v, ожидался nil", result)
-	}
+	assert.Nil(t, result, "должен быть nil")
 
 	result = generateRandomElements(-5)
-	if result != nil {
-		t.Errorf("generateRandomElements(-5) = %v, ожидался nil", result)
-	}
+	assert.Nil(t, result, "должен быть nil")
 }
 func TestMaximum(t *testing.T) {
-	if max := maximum([]int{}); max != 0 {
-		t.Errorf("maximum([]int{}) = %d, ожидалось 0", max)
-	}
+	assert.Equal(t, 0, maximum([]int{}), "пустой слайс должен вернуть 0")
 
-	if max := maximum([]int{42}); max != 42 {
-		t.Errorf("maximum([]int{42}) = %d, ожидалось 42", max)
-	}
+	assert.Equal(t, 42, maximum([]int{42}), "один элемент должен вернуть его значение")
 
-	if max := maximum([]int{1, 5, 3, 9, 2}); max != 9 {
-		t.Errorf("maximum([]int{1,5,3,9,2}) = %d, ожидалось 9", max)
-	}
+	assert.Equal(t, 9, maximum([]int{1, 5, 3, 9, 2}), "максимум должен быть 9")
 }
 func TestMaxChuncks(t *testing.T) {
-	if max := maxChunks([]int{}); max != 0 {
-		t.Errorf("maxChunks([]int{}) = %d, ожидалось 0", max)
-	}
+	assert.Equal(t, 0, maxChunks([]int{}), "пустой слайс должен вернуть 0")
 
-	if max := maxChunks([]int{42}); max != 42 {
-		t.Errorf("maxChunks([]int{42}) = %d, ожидалось 42", max)
-	}
+	assert.Equal(t, 42, maxChunks([]int{42}), "один элемент должен вернуть его значение")
 
-	data := []int{1, 5, 3, 9, 2, 7, 4, 8, 6, 10}
-	if max1 := maximum(data); max1 != maxChunks(data) {
-		t.Errorf("maximum(%v) = %d, maxChunks(%v) = %d, ожидалось равенство", data, max1, data, maxChunks(data))
-	}
+	assert.Equal(t, 9, maxChunks([]int{1, 5, 3, 9, 2}), "максимум должен быть 9")
+
+	assert.Equal(t, 7, maxChunks([]int{1, 2, 3, 4, 5, 6, 7}), "максимум должен быть 7")
 }
