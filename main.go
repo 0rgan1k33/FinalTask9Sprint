@@ -34,7 +34,7 @@ func maximum(data []int) int {
 	if len(data) == 1 {
 		return data[0]
 	}
-	var max int
+	max := data[0]
 	for _, i := range data {
 		if i > max {
 			max = i
@@ -70,22 +70,12 @@ func maxChunks(data []int) int {
 			if len(chunkSlice) == 0 {
 				return
 			}
-			chunkMax := chunkSlice[0]
-			for _, val := range chunkSlice {
-				if val > chunkMax {
-					chunkMax = val
-				}
-			}
+			chunkMax := maximum(chunkSlice)
 			maxVal[i] = chunkMax
 		}(data[start:end], i)
 	}
 	wg.Wait()
-	max := maxVal[0]
-	for _, val := range maxVal {
-		if val > max {
-			max = val
-		}
-	}
+	max := maximum(maxVal)
 	return max // ваш код здесь
 }
 

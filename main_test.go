@@ -27,6 +27,8 @@ func TestMaximum(t *testing.T) {
 	assert.Equal(t, 42, maximum([]int{42}), "один элемент должен вернуть его значение")
 
 	assert.Equal(t, 9, maximum([]int{1, 5, 3, 9, 2}), "максимум должен быть 9")
+
+	assert.Equal(t, -1, maximum([]int{-5, -10, -1, -9, -2}), "максимум должен быть -1")
 }
 func TestMaxChuncks(t *testing.T) {
 	assert.Equal(t, 0, maxChunks([]int{}), "пустой слайс должен вернуть 0")
